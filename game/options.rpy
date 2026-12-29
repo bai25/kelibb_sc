@@ -3,7 +3,7 @@
 ## 基础
 define config.name = _("可堡灵之校")
 define gui.show_name = True
-define config.version = "0.1-alpha"
+define config.version = "0.4-ui"
 
 define gui.about = _p("""
 """)
@@ -11,7 +11,7 @@ define gui.about = _p("""
 define build.name = "kebiaoling_school"
 
 ## 主菜单背景
-define gui.main_menu_background = "gate_day.webp"
+define gui.main_menu_background = "gui/main_menu.webp"
 
 ## 窗口标题
 init python:
