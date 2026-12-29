@@ -21,11 +21,13 @@ jobs:
     - name: Install Python deps
       run: pip install pillow numpy
 
-    # 从分支内原始素材重建重启版图片、GUI 与 CC0 音频
-    - name: Rebuild reboot assets
-      run: |
-        python3 tools/prepare_assets.py
-        bash tools/prepare_audio.sh
+    # 从分支内原始素材重建重启版图片与 GUI
+    - name: Rebuild images and GUI
+      run: python3 tools/prepare_assets.py
+
+    # CC0 音频下载失败时自动降级，不中断构建
+    - name: Rebuild CC0 audio (resilient)
+      run: bash tools/prepare_audio.sh
 
     - name: Static check
       run: python3 tools/check_reboot.py
