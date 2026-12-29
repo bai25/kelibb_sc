@@ -93,9 +93,13 @@ for f, i, ref in scene_refs:
 print("\n=== 未定义的 scene/show 主名 ===", len(unknown_scene))
 for x in unknown_scene: print(" ", x)
 
-missing_audio = [(f, i, s) for f, i, s in sound_refs if not os.path.exists(os.path.join(GAME, "audio", s))]
-print("\n=== 缺失音频 ===", len(missing_audio))
+absent_audio = [(f, i, s) for f, i, s in sound_refs if not os.path.exists(os.path.join(GAME, "audio", s))]
+missing_audio = [x for x in absent_audio if not x[2].startswith("ui/")]
+optional_audio = [x for x in absent_audio if x[2].startswith("ui/")]
+print("\n=== 缺失音频（致命） ===", len(missing_audio))
 for x in missing_audio: print(" ", x)
+print("=== 缺失 UI 音效（可选，降级静音） ===", len(optional_audio))
+for x in optional_audio: print(" ", x)
 
 img_missing = []
 for f in rpy:
