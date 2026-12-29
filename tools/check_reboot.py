@@ -102,6 +102,8 @@ for f in rpy:
     for line in open(f, encoding="utf-8"):
         for m in re.finditer(r'"([^"]+\.(?:webp|jpg|png))"', line):
             p = m.group(1)
+            if "[prefix_]" in p:
+                continue
             if not os.path.exists(os.path.join(GAME, "images", p)) and not os.path.exists(os.path.join(GAME, p)):
                 img_missing.append((os.path.basename(f), p))
 print("\n=== 缺失图片文件 ===", len(set(img_missing)))
