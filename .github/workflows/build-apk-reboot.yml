@@ -1,7 +1,7 @@
 name: Reboot Android CI
 on:
   push:
-    branches: ["reboot"]
+    branches: ["main", "reboot"]
     paths:
       - "game/**"
       - "tools/**"
@@ -69,13 +69,13 @@ jobs:
       run: |
         if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > $GITHUB_WORKSPACE/android.keystore
-          echo "✅ Keystore decoded from secret"
+          echo "Keystore decoded from secret"
         else
           keytool -genkeypair -v -keystore $GITHUB_WORKSPACE/android.keystore \
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 3650 \
             -storepass android -keypass android \
             -dname "CN=Reboot CI, OU=Dev, O=Kelibb, L=Local, ST=Local, C=CN"
-          echo "✅ Temporary CI keystore generated"
+          echo "Temporary CI keystore generated"
         fi
 
     - name: Point to system Android SDK
@@ -92,7 +92,7 @@ jobs:
         UNIVERSAL=$(ls -S rapt/bin/*.apk 2>/dev/null | head -1)
         if [ -n "$UNIVERSAL" ]; then
           cp "$UNIVERSAL" $GITHUB_WORKSPACE/apk-output/可堡灵之校-重启版.apk
-          echo "✅ APK: $(basename $UNIVERSAL)"
+          echo "APK: $(basename $UNIVERSAL)"
         fi
 
     - name: Upload artifact (no release)
