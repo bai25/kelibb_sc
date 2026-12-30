@@ -1,19 +1,19 @@
 # ============================================================
-# 《可堡灵之校 · 六面之校》日系 VN 主题参数覆盖
+# 《可堡灵之校 · 六面之校》深色悬疑 VN 主题参数覆盖
 # 以 init 100 在原 gui.rpy 之后生效，避免修改 Ren'Py 默认模板
 # ============================================================
 
 init 100 python:
-    gui.accent_color = '#5BAEDB'
-    gui.idle_color = '#5E7084'
-    gui.idle_small_color = '#8496A8'
-    gui.hover_color = '#2F88C4'
-    gui.selected_color = '#3E92CE'
-    gui.insensitive_color = '#9AA8B477'
-    gui.muted_color = '#8CC8E6'
-    gui.hover_muted_color = '#B2DCF0'
-    gui.text_color = '#2E3A4A'
-    gui.interface_text_color = '#2E3A4A'
+    gui.accent_color = '#6CBADF'
+    gui.idle_color = '#9FB2C4'
+    gui.idle_small_color = '#7E93A6'
+    gui.hover_color = '#E8EEF4'
+    gui.selected_color = '#6CBADF'
+    gui.insensitive_color = '#5C6C7C88'
+    gui.muted_color = '#3A5064'
+    gui.hover_muted_color = '#4B6A84'
+    gui.text_color = '#E8EEF4'
+    gui.interface_text_color = '#E8EEF4'
 
     gui.textbox_height = 238
     gui.name_xpos = 96
@@ -21,7 +21,7 @@ init 100 python:
     gui.name_text_size = 31
     gui.name_text_color = '#FFFFFF'
     gui.dialogue_xpos = 120
-    gui.dialogue_ypos = 76
+    gui.dialogue_ypos = 72
     gui.dialogue_width = 1660
 
     gui.title_text_size = 84
@@ -33,7 +33,7 @@ init 100 python:
 
     gui.choice_button_borders = Borders(8, 8, 8, 8)
     gui.choice_button_text_size = 30
-    gui.choice_button_text_idle_color = '#2E3A4A'
-    gui.choice_button_text_hover_color = '#1B5E86'
-    gui.choice_spacing = 18
+    gui.choice_button_text_idle_color = '#E8EEF4'
+    gui.choice_button_text_hover_color = '#FFFFFF'
+    gui.choice_spacing = 16
     gui.navigation_spacing = 8

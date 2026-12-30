@@ -1,6 +1,6 @@
 # ============================================================
-# 《可堡灵之校 · 六面之校》UI 层 — 日系视觉小说清爽风
-# 浅色磨砂圆角 / 天青高光 / 柔和留白
+# 《可堡灵之校 · 六面之校》UI 层 — 深色悬疑视觉小说风
+# 深蓝黑面板 / 天青高光 / 微圆角 / 高对比文字
 # 本文件只负责界面呈现与音效接入，不改动任何剧情与玩法逻辑
 # ============================================================
 
@@ -15,18 +15,18 @@ init python:
 
 
 ## ------------------------------------------------------------
-## 选项：圆角浅白卡片，悬停天青高亮
+## 选项：深色卡片，悬停天青描边
 ## ------------------------------------------------------------
 screen choice(items):
     style_prefix "choice"
 
     vbox:
         xalign 0.5
-        yalign 0.54
+        yalign 0.56
         spacing gui.choice_spacing
 
         for i in items:
-            textbutton i.caption action i.action xsize 1060 ysize 74
+            textbutton i.caption action i.action xsize 1120 ysize 76
 
 style choice_button:
     background Frame("gui/button/choice_idle_background.webp", Borders(8, 8, 8, 8))
@@ -35,15 +35,16 @@ style choice_button:
     ypadding 12
 
 style choice_button_text:
-    color "#2E3A4A"
+    color "#E8EEF4"
     hover_color "#FFFFFF"
-    insensitive_color "#9AA8B4"
+    insensitive_color "#6E7E8E"
     size 30
-    xalign 0.0
+    xalign 0.5
+    yalign 0.5
 
 
 ## ------------------------------------------------------------
-## 标题画面：清爽日系 VN 标题板 + 校门实景
+## 标题画面：校门实景 + 深色渐变 + 深色菜单面板
 ## ------------------------------------------------------------
 screen main_menu():
     tag menu
@@ -56,21 +57,21 @@ screen main_menu():
         ypos 128
         xsize 540
         ysize 820
-        background Image("gui/main_menu_card.webp", xalign=0.5, yalign=0.5)
+        background Frame("gui/main_menu_card.webp", Borders(12, 12, 12, 12))
         padding (42, 42, 42, 42)
 
         vbox:
             spacing 10
-            text "KELIBAO · SCHOOL" size 17 color "#5BAEDB"
-            text "六面之校" size 78 bold True color "#2E3A4A"
+            text "KELIBAO · SCHOOL" size 17 color "#6CBADF"
+            text "六面之校" size 78 bold True color "#FFFFFF"
             null height 4
             frame:
                 xsize 140
-                ysize 4
-                background Solid("#5BAEDB")
+                ysize 3
+                background Solid("#6CBADF")
             null height 8
-            text "可堡灵之校 · 重启版" size 23 color "#5E7084"
-            text "[config.version]" size 15 color "#8496A8"
+            text "可堡灵之校 · 重启版" size 23 color "#B9C8D6"
+            text "[config.version]" size 15 color "#7E93A6"
             null height 46
 
             textbutton "开始新学期" action Start() style "mm_btn"
@@ -81,7 +82,7 @@ screen main_menu():
 
             if getattr(persistent, "reboot_clues", None):
                 null height 18
-                text ("●  已继承上轮线索 %d 条" % len(persistent.reboot_clues)) size 16 color "#3E92CE"
+                text ("●  已继承上轮线索 %d 条" % len(persistent.reboot_clues)) size 16 color "#6CBADF"
 
 style mm_btn:
     xsize 440
@@ -92,14 +93,14 @@ style mm_btn:
     ypadding 10
 
 style mm_btn_text:
-    color "#2E3A4A"
+    color "#E8EEF4"
     hover_color "#FFFFFF"
     size 27
     xalign 0.0
 
 
 ## ------------------------------------------------------------
-## 提示条：圆角浅白胶囊 + 天青光点
+## 提示条：深色胶囊 + 天青光点
 ## ------------------------------------------------------------
 screen notify(message):
     zorder 100
@@ -112,5 +113,5 @@ screen notify(message):
         padding (26, 12, 26, 12)
         hbox:
             spacing 12
-            text "●" size 16 color "#5BAEDB" yalign 0.5
-            text "[message]" size 22 color "#2E3A4A"
+            text "●" size 16 color "#6CBADF" yalign 0.5
+            text "[message]" size 22 color "#E8EEF4"
