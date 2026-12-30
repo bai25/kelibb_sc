@@ -12,10 +12,6 @@ init offset = 1
 init python:
     style.button.hover_sound = "ui/ui_hover.ogg"
     style.button.activate_sound = "ui/ui_click.ogg"
-    style.arch_item.hover_sound = "ui/ui_hover.ogg"
-    style.arch_item.activate_sound = "ui/ui_click.ogg"
-    style.arch_close.hover_sound = "ui/ui_hover.ogg"
-    style.arch_close.activate_sound = "ui/ui_cancel.ogg"
 
 
 ## ------------------------------------------------------------
@@ -43,10 +39,7 @@ style choice_button_text:
     hover_color "#FFFFFF"
     insensitive_color "#9AA8B4"
     size 30
-    xalign 0.0
 
-
-## ------------------------------------------------------------
 ## 标题画面：清爽日系 VN 标题板 + 校门实景
 ## ------------------------------------------------------------
 screen main_menu():

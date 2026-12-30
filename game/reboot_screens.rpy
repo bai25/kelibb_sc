@@ -149,6 +149,8 @@ screen clue_archive_screen():
 style arch_item:
     idle_background Solid("#00000000")
     hover_background Solid("#D6ECF8")
+    hover_sound "ui/ui_hover.ogg"
+    activate_sound "ui/ui_click.ogg"
     xfill True
     xpadding 10
     ypadding 6
@@ -161,6 +163,8 @@ style arch_item_text:
 style arch_close:
     idle_background Solid("#00000000")
     hover_background Solid("#D6ECF8")
+    hover_sound "ui/ui_hover.ogg"
+    activate_sound "ui/ui_cancel.ogg"
     xpadding 12
     ypadding 5
 
