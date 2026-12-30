@@ -28,7 +28,7 @@ screen game_hud_reboot():
                     frame:
                         xsize 14
                         ysize 14
-                        background Solid("#6CBADF") if _i < ap else Solid("#D6E4EC")
+                        background ("#6CBADF" if _i < ap else "#D6E4EC")
             null height 3
             text ("主导：%s" % char_name(current_char)) size 20 bold True color "#3E92CE"
             text CHARACTERS[current_char]["short"] size 16 color "#5E7084"
