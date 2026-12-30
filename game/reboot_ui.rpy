@@ -71,7 +71,7 @@ screen main_menu():
             null height 46
 
             textbutton "开始新学期" action Start() style "mm_btn"
-            textbutton "读取记录" action Load() style "mm_btn"
+            textbutton "读取记录" action ShowMenu("load") style "mm_btn"
             textbutton "系统设置" action ShowMenu("preferences") style "mm_btn"
             textbutton "关于本作" action ShowMenu("about") style "mm_btn"
             textbutton "离开" action Quit() style "mm_btn"
