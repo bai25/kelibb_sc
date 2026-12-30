@@ -48,6 +48,7 @@ def fit_scene(im, target=(1920, 1080)):
         return im
     if abs(w / float(h) - tw / float(th)) < 0.04:
         return im.resize((tw, th), Image.LANCZOS)
+    # 非 16:9：背景取自同图，强虚化 + 压暗，作为氛围底
     bg = im.resize((tw, th), Image.LANCZOS).filter(ImageFilter.GaussianBlur(46))
     bg = ImageEnhance.Brightness(bg).enhance(0.46)
     bg = ImageEnhance.Color(bg).enhance(0.62)
@@ -115,6 +116,7 @@ def save(im, name):
     im.save(p + ".webp", quality=95)
 
 
+# 对话框：底部米白纸片渐变，顶部一条珊瑚细线
 w, h = 1920, 252
 tb = Image.new("RGBA", (w, h), (0, 0, 0, 0))
 d = ImageDraw.Draw(tb)
@@ -161,6 +163,7 @@ save(nt, "notify")
 save(rounded((960, 540), 6, PAPER_SOLID, EDGE, 2), "overlay/confirm")
 save(rounded((960, 540), 6, PAPER_SOLID, EDGE, 2), "confirm_frame")
 
+# 主菜单：左侧米白纸面渐变，右侧保留校门原图
 ov = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
 d = ImageDraw.Draw(ov)
 for x in range(1920):
@@ -199,6 +202,19 @@ save(rounded((540, 820), 6, (251, 246, 236, 238), EDGE, 2), "main_menu_card")
 save(rounded((980, 620), 6, (251, 246, 236, 246), EDGE, 2), "board_card")
 save(rounded((360, 300), 5, (251, 246, 236, 240), EDGE, 2), "hud_card")
 
+# HUD 顶部渐隐条：纸白纱从顶部向下淡出，不再用卡片块压在画面角落
+hud = Image.new("RGBA", (1920, 160), (0, 0, 0, 0))
+d = ImageDraw.Draw(hud)
+for y in range(160):
+    if y < 44:
+        a = 206
+    else:
+        t = (y - 44) / 116.0
+        a = int(206 * ((1.0 - t) ** 1.6))
+    d.line([(0, y), (1920, y)], fill=(251, 246, 236, a))
+save(hud, "hud_bar")
+
+# 设置界面的勾选/滑块/滚动条：纸感暖色
 save(rounded((32, 32), 4, PAPER_SOLID, EDGE, 2), "button/check_foreground")
 save(rounded((32, 32), 4, CORAL, CORAL, 2), "button/check_selected_foreground")
 save(rounded((32, 32), 16, PAPER_SOLID, EDGE, 2), "button/radio_foreground")
