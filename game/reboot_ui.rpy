@@ -39,7 +39,10 @@ style choice_button_text:
     hover_color "#FFFFFF"
     insensitive_color "#9AA8B4"
     size 30
+    xalign 0.0
 
+
+## ------------------------------------------------------------
 ## 标题画面：清爽日系 VN 标题板 + 校门实景
 ## ------------------------------------------------------------
 screen main_menu():

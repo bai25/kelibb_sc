@@ -36,12 +36,13 @@ jobs:
       uses: actions/setup-java@v4
       with: { java-version: '21', distribution: 'temurin' }
 
+    # SDK 缓存包含 rapt 构建产物，key 绑定源码与素材哈希，避免复用旧 APK
     - name: Cache SDK
       id: cache-renpy
       uses: actions/cache@v4
       with:
         path: /opt/renpy-sdk
-        key: renpy-8.3.7-sdk-v3
+        key: renpy-8.3.7-sdk-v4-${{ hashFiles('game/**', 'tools/**') }}
 
     - name: Download SDK + RAPT
       if: steps.cache-renpy.outputs.cache-hit != 'true'
@@ -88,6 +89,7 @@ jobs:
     - name: Build APK
       run: |
         cd /opt/renpy-sdk
+        rm -f rapt/bin/*.apk
         xvfb-run -a ./renpy.sh launcher android_build "$GITHUB_WORKSPACE" 2>&1
         mkdir -p $GITHUB_WORKSPACE/apk-output
         cd /opt/renpy-sdk
