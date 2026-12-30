@@ -167,7 +167,7 @@ label day6_morning:
 label night_d6:
     show screen game_hud_reboot
     scene dorm_dusk with fade
-    "六个人在宿舍楼门口碰头。谁都没提「第七栏」那三个字，但所有人都知道明天躲不掉。"
+    "六个人在宿舍里碰头。谁都没提「第七栏」那三个字，但所有人都知道明天躲不掉。"
     show xhh happy at sprite_left with dissolve
     xhh "明天五点，操场。我跑得动，断后或者传话都行。"
     show ld normal at sprite_right with dissolve
@@ -223,7 +223,6 @@ label day7_finale:
     mask "或者，走出那扇校门，忘掉这七天，也忘掉十五年前。"
     "喇叭底下的红色按钮亮着待机灯。"
 
-    "你的选择："
     menu:
         "—— 最后一刻 ——"
         "🚪 走出校门，换一个不用记得的世界":
